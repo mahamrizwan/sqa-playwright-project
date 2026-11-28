@@ -1,0 +1,27 @@
+{
+  "name": "sqa-restful-booker-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript test automation for https://automationintesting.online (Shady Meadows B&B)",
+  "scripts": {
+    "test": "playwright test --project=chromium",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:all-browsers": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:contact": "playwright test tests/contact",
+    "test:reservation": "playwright test tests/reservation",
+    "test:admin": "playwright test tests/admin",
+    "test:home": "playwright test tests/home",
+    "report": "playwright show-report reports/html",
+    "excel:generate": "tsx scripts/generate-testcases.ts",
+    "excel:update": "tsx scripts/update-excel-results.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "exceljs": "^4.4.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
