@@ -1,0 +1,30 @@
+/** Extra sheet fields (in the style of the instructor's sample): module, objective, priority. */
+export interface Meta { module: string; objective: string; priority: 'P1' | 'P2' | 'P3' | 'P4' }
+
+export const meta: Record<string, Meta> = {
+  TC_01_Home_PageLoads: { module: 'Home', objective: 'Verify the home page loads with its heading and navigation', priority: 'P1' },
+  TC_02_Nav_RoomsLink: { module: 'Home', objective: 'Verify the Rooms link moves to the rooms section', priority: 'P3' },
+  TC_03_Nav_ContactLink: { module: 'Home', objective: 'Verify the Contact link moves to the contact form', priority: 'P3' },
+  TC_04_Rooms_AreListed: { module: 'Home', objective: 'Verify rooms are listed with a Book now link', priority: 'P2' },
+  TC_05_Contact_ValidSubmission: { module: 'Contact', objective: 'Verify a valid message can be sent', priority: 'P1' },
+  TC_06_Contact_ConfirmationShowsNameAndSubject: { module: 'Contact', objective: 'Verify the confirmation shows the sender name and subject', priority: 'P2' },
+  TC_07_Contact_SpecialCharactersInName: { module: 'Contact', objective: 'Verify hyphen and apostrophe are accepted in the name', priority: 'P3' },
+  TC_08_Reservation_OpenFromRoomList: { module: 'Reservation', objective: 'Verify Book now opens the booking page', priority: 'P1' },
+  TC_09_Reservation_PriceSummary: { module: 'Reservation', objective: 'Verify the price summary calculation', priority: 'P1' },
+  TC_10_Reservation_GuestFormOpens: { module: 'Reservation', objective: 'Verify Reserve Now shows the guest details form', priority: 'P2' },
+  TC_11_Contact_EmptyForm: { module: 'Contact', objective: 'Verify an empty form is rejected with all required-field errors', priority: 'P1' },
+  TC_12_Contact_BlankName: { module: 'Contact', objective: 'Verify the name is mandatory', priority: 'P2' },
+  TC_13_Contact_BlankEmail: { module: 'Contact', objective: 'Verify the email is mandatory', priority: 'P2' },
+  TC_14_Contact_InvalidEmailFormat: { module: 'Contact', objective: 'Verify an invalid email format is not accepted', priority: 'P2' },
+  TC_15_Contact_BlankPhone: { module: 'Contact', objective: 'Verify the phone number is mandatory', priority: 'P2' },
+  TC_16_Contact_BlankSubject: { module: 'Contact', objective: 'Verify the subject is mandatory', priority: 'P2' },
+  TC_17_Contact_BlankMessage: { module: 'Contact', objective: 'Verify the message is mandatory', priority: 'P2' },
+  TC_18_Reservation_EmptyGuestForm: { module: 'Reservation', objective: 'Verify an empty guest form is rejected', priority: 'P1' },
+  TC_19_Reservation_BlankFirstname: { module: 'Reservation', objective: 'Verify the first name is mandatory', priority: 'P2' },
+  TC_20_Admin_InvalidLogin: { module: 'Admin', objective: 'Verify login fails with wrong credentials', priority: 'P1' },
+  TC_21_BVA_Phone_Min: { module: 'Contact', objective: 'Verify the phone minimum length boundary (11)', priority: 'P3' },
+  TC_22_BVA_Phone_Max: { module: 'Contact', objective: 'Verify the phone maximum length boundary (21)', priority: 'P3' },
+  TC_23_BVA_Subject_Min: { module: 'Contact', objective: 'Verify the subject minimum length boundary (5)', priority: 'P3' },
+  TC_24_BVA_Subject_Max: { module: 'Contact', objective: 'Verify the subject maximum length boundary (100)', priority: 'P3' },
+  TC_25_BVA_Message_Min: { module: 'Contact', objective: 'Verify the message minimum length boundary (20)', priority: 'P3' },
+};
