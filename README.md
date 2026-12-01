@@ -5,7 +5,7 @@ Manual test cases + Playwright (TypeScript) automation for **https://automationi
 
 ## Tool used
 - **Playwright Test** with **TypeScript** (Page Object Model + custom fixtures)
-- `exceljs` to generate the test-case sheet and to write execution results back into it
+- `exceljs` to generate the test-case sheet and, optionally, to write execution results back into it
 
 ## Prerequisites
 - Node.js 18 or newer
@@ -25,14 +25,13 @@ npx playwright install        # downloads Chromium, Firefox and WebKit
 | `npm run test:contact` / `test:reservation` / `test:admin` / `test:home` | One feature area |
 | `npm run test:headed` / `npm run test:ui` | Watch the browser / Playwright UI mode |
 | `npm run report` | Open the HTML report |
-| `npm run excel:update` | Fill **Actual Result, Status, Remarks** in `testcases/Test_Cases.xlsx` from the last run |
+| `npm run excel:update` | Optional helper: fills Status and Remarks (and a first-draft Actual Result) in the Excel sheet from the last run. Not needed now, because the final results were entered by hand. |
 | `npm run excel:generate` | Re-create the blank Excel sheet from `test-data/test-cases.ts` (overwrites results!) |
 | `npm run typecheck` | Type-check all code |
 
 `npm run test:all-browsers` was also run: 25 tests x 3 browsers = 75 passing.
 
-**Typical workflow:** `npm test` → `npm run excel:update` → open `testcases/Test_Cases.xlsx`.
-To point at another environment use `BASE_URL=... npm test` (macOS/Linux) or `$env:BASE_URL="..."; npm test` (PowerShell).
+**Workflow used:** `npm test` → results checked against the Expected Result → Actual Result, Status and Remarks filled in `testcases/Test_Cases.xlsx`.
 
 ## Test coverage (25 cases)
 - **10 Positive** – page load, navigation, rooms list, valid contact message, price summary, booking form
@@ -59,3 +58,4 @@ playwright.config.ts   Browsers, reporters, timeouts
 
 ## Notes
 - The site is a shared public demo; each contact-form test that succeeds creates a message in its inbox, and data can be reset by its owners at any time.
+- `testcases/Test_Cases.xlsx` holds the final results (Chromium run). Re-running `excel:generate` or `excel:update` will overwrite them.
