@@ -1,6 +1,7 @@
 import ExcelJS from 'exceljs';
 import fs from 'fs';
 import path from 'path';
+import { ACTUAL_RESULTS } from '../test-data/actual-results';
 import { EXCEL_PATH, SHEET_NAME, findColumns } from '../utils/excel';
 
 /**
@@ -43,7 +44,7 @@ async function main() {
     const t = spec.tests.find((x) => x.projectName === PROJECT) ?? spec.tests[0];
     const r = t.results[t.results.length - 1];
     const passed = r.status === 'passed';
-    row.getCell(cAct).value = passed ? 'Behaved as expected (see Expected Result).' : strip(r.error?.message ?? r.status).split('\n').slice(0, 4).join(' ').slice(0, 400);
+    row.getCell(cAct).value = passed ? (ACTUAL_RESULTS[num] ?? 'Behaved as expected (see Expected Result).') : strip(r.error?.message ?? r.status).split('\n').slice(0, 4).join(' ').slice(0, 400);
     row.getCell(cStat).value = passed ? 'Pass' : 'Fail';
     row.getCell(cRem).value = `Automated in Playwright (${t.projectName}), ${(r.duration / 1000).toFixed(1)}s, ${new Date().toISOString().slice(0, 10)}`;
     [cAct, cStat, cRem].forEach((c) => {
